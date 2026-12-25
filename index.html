@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstracja edukacyjna – cyberbezpieczeństwo</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 8px 16px;
+      background: #121212;
+      color: #ffffff;
+      font: 15px/1.35 Arial, sans-serif;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #242424;
+      overflow: hidden;
+    }
+    header {
+      background: #080808;
+      text-align: center;
+      padding: 18px 20px 19px;
+      border-bottom: 3px solid #FFD500;
+    }
+    .logo {
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: bold;
+    }
+    .logo span { color: #FFD500; }
+    .demo-notice {
+      color: #FFD500; font-size: 15px; font-weight: bold; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid #484848;
+    }
+    .demo-description { font-size: 12px; color: #ddd; margin-top: 8px; line-height: 1.4; }
+    .subtitle {
+      margin-top: 5px;
+      color: #bdbdbd;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+    main {
+      padding: 20px 22px 18px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #484848;
+      margin-bottom: 12px;
+    }
+    .warning {
+      position: relative;
+      flex: 0 0 114px;
+      height: 100px;
+      background: #FFD500;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .warning span {
+      position: absolute;
+      bottom: 4px;
+      width: 100%;
+      color: #121212;
+      text-align: center;
+      font-size: 65px;
+      line-height: 1;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: 27px;
+      line-height: 1.18;
+      color: #FFD500;
+      margin: 0;
+      text-align: center;
+      flex: 1;
+    }
+    h2 {
+      color: #FFD500;
+      font-size: 16px;
+      line-height: 1.35;
+      margin: 0 0 7px;
+    }
+    .tips {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #484848;
+    }
+    ul {
+      padding-left: 22px;
+      margin: 0;
+    }
+    li { margin-bottom: 2px; }
+    li:last-child { margin-bottom: 0; }
+    p { margin: 0; }
+    .safe {
+      background: #191919;
+      border: 1px solid #FFD500;
+      border-radius: 3px;
+      padding: 13px 15px;
+    }
+    .remember {
+      color: #FFD500;
+      font-weight: bold;
+      margin-top: 11px;
+    }
+    footer {
+      background: #080808;
+      text-align: center;
+      color: #bdbdbd;
+      font-size: 12px;
+      padding: 15px 11px;
+    }
+    .footer-title {
+      color: #ffffff;
+      font-weight: bold;
+      border-top: 1px solid #484848;
+      margin-top: 7px;
+      padding-top: 7px;
+    }
+    @media (max-width: 520px) {
+      body { padding: 8px; }
+      main { padding: 16px; }
+      header { padding: 18px 12px; }
+      .hero { flex-direction: column; gap: 12px; }
+      .warning { flex: auto; width: 100px; height: 88px; }
+      .warning span { font-size: 58px; }
+      h1 { font-size: 24px; }
+      .logo { font-size: 25px; }
+      .subtitle { letter-spacing: 1.5px; }
+      .footer-title { line-height: 1.45; }
+    }
+    [hidden] { display: none !important; }
+    .document-title { font-size: 24px; color: #fff; margin: 0 0 9px; text-align: left; }
+    .doc-meta { color: #bdbdbd; font-size: 13px; }
+    .separator { height: 1px; border: 0; background: #484848; margin: 13px 0; }
+    .lab-note { color: #FFD500; font-size: 13px; margin: 12px 0; }
+    .scope { margin-top: 6px; }
+    .fields { background: #191919; border-radius: 3px; padding: 10px; }
+    .field-label { display: block; margin-bottom: 5px; }
+    select {
+      width: 100%; color: #fff; background: #121212; border: 1px solid #555;
+      border-radius: 4px; padding: 8px; font: inherit;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 7px; margin: 10px 0; }
+    .check-row input { margin-top: 3px; accent-color: #FFD500; flex-shrink: 0; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    button {
+      border: 0; border-radius: 4px; min-height: 38px; font: bold 14px Arial, sans-serif;
+      padding: 8px 10px; cursor: pointer;
+    }
+    #cancel { color: #fff; background: #444; }
+    #confirm { color: #101010; background: #FFD500; }
+    #confirm:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid #fff; outline-offset: 3px;
+    }
+    @media (max-width: 360px) {
+      .actions { grid-template-columns: 1fr; }
+      .document-title { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="demo-notice">DEMONSTRACJA EDUKACYJNA – SYMULACJA PHISHINGU</div>
+      <div class="logo"><span>SMART</span> LOGISTIC</div>
+      <div class="subtitle">PRZYKŁAD SZKOLENIOWY</div>
+      <p class="demo-description">Fikcyjny scenariusz ćwiczenia. To nie jest oficjalna strona przedsiębiorstwa. Nie podawaj prawdziwych danych.</p>
+    </header>
+
+    <main id="formularz">
+      <h1 class="document-title">Aktualizacja regulaminu pracy</h1>
+      <p class="doc-meta">Dokument nr RW/01/2027 | Wersja 2.0</p>
+      <p class="lab-note">Ćwiczenie laboratoryjne – wyłącznie fikcyjne identyfikatory.</p>
+      <hr class="separator">
+      <p>Przykładowy zakres regulaminu obejmuje:</p>
+      <ul class="scope">
+        <li>organizację i zasady wykonywania pracy,</li>
+        <li>korzystanie ze sprzętu służbowego,</li>
+        <li>bezpieczeństwo informacji,</li>
+        <li>obowiązki pracowników.</li>
+      </ul>
+      <hr class="separator">
+      <h2>Potwierdzenie zapoznania się z regulaminem</h2>
+      <div class="fields">
+        <label class="field-label" for="identyfikator">Fikcyjny identyfikator pracownika</label>
+        <select id="identyfikator">
+          <option value="">Wybierz identyfikator</option>
+          <option value="TEST-001">TEST-001</option>
+          <option value="TEST-002">TEST-002</option>
+          <option value="TEST-003">TEST-003</option>
+          <option value="TEST-004">TEST-004</option>
+          <option value="TEST-005">TEST-005</option>
+        </select>
+        <label class="check-row" for="potwierdzenie">
+          <input type="checkbox" id="potwierdzenie">
+          <span>Potwierdzam zapoznanie się z przykładowym regulaminem pracy.</span>
+        </label>
+        <div class="actions">
+          <button type="button" id="cancel">ANULUJ</button>
+          <button type="button" id="confirm" disabled>ZATWIERDŹ</button>
+        </div>
+      </div>
+      <noscript><p class="lab-note">Włącz JavaScript, aby przejść do podsumowania lokalnego ćwiczenia.</p></noscript>
+    </main>
+
+    <main id="podsumowanie" hidden aria-labelledby="summary-title">
+      <div class="hero">
+        <div class="warning" aria-hidden="true"><span>!</span></div>
+        <h1 id="summary-title" tabindex="-1">Właśnie wziąłeś/wzięłaś udział w symulacji phishingu!</h1>
+      </div>
+
+      <section class="tips">
+        <h2>Zanim klikniesz następnym razem</h2>
+        <ul>
+          <li>Sprawdź adres nadawcy wiadomości.</li>
+          <li>Zweryfikuj adres strony przed kliknięciem w link.</li>
+          <li>Zachowaj ostrożność wobec próśb o podanie danych.</li>
+          <li>W razie wątpliwości skontaktuj się z administracją lub działem IT.</li>
+        </ul>
+      </section>
+
+      <section class="safe">
+        <h2>Twoje dane są TYM RAZEM bezpieczne.</h2>
+        <p>Formularz w tej demonstracji nie przesyła żadnych danych osobowych ani haseł. W przypadku prawdziwego ataku phishingowego podobna sytuacja mogłaby doprowadzić do kradzieży danych osobowych, przejęcia konta pracownika, uzyskania nieautoryzowanego dostępu do systemów firmowych oraz ujawnienia poufnych informacji przedsiębiorstwa.</p>
+        <p class="remember">Pamiętaj – następnym razem może to nie być symulacja.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 | Materiał edukacyjny</div>
+      <div class="footer-title">WSTĘP DO CYBERBEZPIECZEŃSTWA / Demonstracja symulacji</div>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const id = document.getElementById("identyfikator");
+      const check = document.getElementById("potwierdzenie");
+      const confirm = document.getElementById("confirm");
+      const cancel = document.getElementById("cancel");
+      const start = document.getElementById("formularz");
+      const end = document.getElementById("podsumowanie");
+      const sync = () => { confirm.disabled = !(id.value && check.checked); };
+      const reset = () => {
+        id.value = "";
+        check.checked = false;
+        sync();
+      };
+      id.addEventListener("change", sync);
+      check.addEventListener("change", sync);
+      cancel.addEventListener("click", () => { reset(); id.focus(); });
+      confirm.addEventListener("click", () => {
+        if (confirm.disabled) return;
+        reset();
+        start.hidden = true;
+        end.hidden = false;
+        document.getElementById("summary-title").focus();
+        window.scrollTo(0, 0);
+      });
+      reset();
+    })();
+  </script>
+</body>
+</html>
